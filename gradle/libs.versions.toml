@@ -14,7 +14,7 @@ navigationUiKtx = "2.9.8"
 composeBom = "2026.06.01"
 activityCompose = "1.13.0"
 material3 = "1.4.0"
-retrofit = "3.0.0"
+
 lottie = "6.7.1"
 dotlottie = "0.15.0"
 navigationCompose = "2.10.0"

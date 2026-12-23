@@ -18,10 +18,10 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val navController = rememberNavController()
-            MaterialTheme {
+            MaterialTheme {//aquui definimos que vamo usar uma tela padrão
                 NavHost(
                     navController = navController,
-                    startDestination = "home"
+                    startDestination = "home"//definiu qual tela sera a incial
                 ) {
                     composable("home") {
                         HomeScreen(onNavigateToIntro = { navController.navigate("introduction") })
@@ -31,14 +31,14 @@ class MainActivity : ComponentActivity() {
                         IntroductionScreen(onNavigateToRead = { navController.navigate("read") })
                     }
 
-                    composable("read") {
+                    composable("read") { //
                         ReadScreen(onNavigateToResponse = { resumo ->
                             navController.navigate("response/$resumo")
                         })
                     }
-
+//aqui colocamos o / {resumo} , pois ele recebeu um pacote
                     composable("response/{resumo}") { backStackEntry ->
-                        val resumo = backStackEntry.arguments?.getString("resumo") ?: ""
+                        val resumo = backStackEntry.arguments?.getString("resumo") ?: ""//
                         ResponseScreen(
                             resumo = resumo,
                             onNavigateToAnalysis = { resumoInfo, perguntas, respostas ->
